@@ -62,11 +62,11 @@ class CTRNN():
     def step(self,dt,i):
         self.Input = np.dot(self.SensorWeights.T, i) ###
         netinput = self.Input + np.dot(self.Weights.T, self.Output)
-        self.Voltage += dt * (self.invTimeConstants*(-self.Voltage+netinput))
+        self.Voltage += dt * (self.invTimeConstants*(-self.Voltage+netinput - 0.01*self.Output))
         self.Output = sigmoid(self.Voltage+self.Biases)
 
     def out(self):
-        return sigmoid(np.dot(self.MotorWeights.T, self.Output))
+        return np.tanh(np.dot(self.MotorWeights.T, self.Output))
 
     def save(self, filename):
         np.savez(filename, size=self.Size, weights=self.Weights, biases=self.Biases, timeconstants=self.TimeConstants)

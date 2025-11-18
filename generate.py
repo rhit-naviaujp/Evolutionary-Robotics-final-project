@@ -11,8 +11,65 @@ def World(n,xnum,ynum):
                 pyrosim.Send_Cube(name="Box", pos=[x,y,0.5 + i] , size=[s,s,s])
     pyrosim.End()
 
+sw = 1
+sl = 3
+sh = sw
+
+tw = sw
+tl = 4
+th = sh
+
+bw = 1.5
+bl = 1.5
+bh = 3
+
+fw = 1
+fl = fw
+fh = 0.5
+
+offset = 0.5
+
+def QuadBot():
+    pyrosim.Start_URDF("quadbot.urdf")
+    pyrosim.Send_Cube(name="body", pos=[0,0,sh+bh/2+offset], size=[bw,bl,bh])
+    pyrosim.Send_Joint(name="b_lt", parent="body", child="lt", type="revolute", position=[-bw/2, 0, sh+offset], jointAxis="0 1 0")
+    pyrosim.Send_Cube(name="lt", pos=[-tl/2, 0, -tw/2], size=[tl, th, tw])
+    pyrosim.Send_Joint(name="lt_ls", parent="lt", child="ls", type="revolute", position=[-tl, 0, -tw], jointAxis="0 1 0")
+    pyrosim.Send_Cube(name="ls", pos=[-sh/2, 0, -sl/2], size = [sh,sw,sl])
+    pyrosim.Send_Joint(name="ls_lf", parent="ls", child="lf", type="revolute", position=[0, 0, -sl], jointAxis="0 1 0")
+    pyrosim.Send_Cube(name="lf", pos=[-sh/2, 0,-fh/2], size = [fw, fl, fh])
+    
+    pyrosim.Send_Joint(name="b_rt", parent="body", child="rt", type="revolute", position=[bw/2, 0, sh+offset], jointAxis="0 1 0")
+    pyrosim.Send_Cube(name="rt", pos=[tl/2, 0, -tw/2], size = [tl, th, tw])
+    pyrosim.Send_Joint(name="rt_rs", parent="rt", child="rs", type="revolute", position=[tl, 0, -tw], jointAxis="0 1 0")
+    pyrosim.Send_Cube(name="rs", pos=[sh/2, 0, -sl/2], size = [sh, sw, sl])
+    pyrosim.Send_Joint(name="rs_rf", parent="rs", child="rf", type="revolute", position=[0, 0, -sl], jointAxis="0 1 0")
+    pyrosim.Send_Cube(name="rf", pos=[sh/2, 0,-fh/2], size = [fw, fl, fh])
+    
+    pyrosim.Send_Joint(name="b_ut", parent="body", child="ut", type="revolute", position=[0, bl/2, sh+offset], jointAxis="1 0 0")
+    pyrosim.Send_Cube(name="ut", pos=[0, tl/2, -tw/2], size = [th, tl, tw])
+    pyrosim.Send_Joint(name="ut_us", parent="ut", child="us", type="revolute", position=[0, tl, -tw], jointAxis="1 0 0")
+    pyrosim.Send_Cube(name="us", pos=[0, sh/2, -sl/2], size = [sw, sh, sl])
+    pyrosim.Send_Joint(name="us_uf", parent="us", child="uf", type="revolute", position=[0, 0, -sl], jointAxis="0 1 0")
+    pyrosim.Send_Cube(name="uf", pos=[0, sh/2,-fh/2], size = [fw, fl, fh])
+    
+    pyrosim.Send_Joint(name="b_dt", parent="body", child="dt", type="revolute", position=[0, -bl/2, sh+offset], jointAxis="1 0 0")
+    pyrosim.Send_Cube(name="dt", pos=[0, -tl/2, -tw/2], size = [th, tl, tw])
+    pyrosim.Send_Joint(name="dt_ds", parent="dt", child="ds", type="revolute", position=[0, -tl, -tw], jointAxis="1 0 0")
+    pyrosim.Send_Cube(name="ds", pos=[0, -sh/2, -sl/2], size = [sw, sh, sl])
+    pyrosim.Send_Joint(name="ds_df", parent="ds", child="df", type="revolute", position=[0, 0, -sl], jointAxis="1 0 0")
+    pyrosim.Send_Cube(name="df", pos=[0, -sh/2, -fh/2], size = [fw, fl, fh])
+    
+    pyrosim.End()
+
+
+
+
+
+
+
 def Robot():
-    pyrosim.Start_URDF("robot1.urdf")
+    pyrosim.Start_URDF("robot.urdf")
     
     pyrosim.Send_Cube(name="0", pos=[0,0,0.5] , size=[1,1,1])
     pyrosim.Send_Joint(name="0_1", parent="0", child="1", type = "revolute", position=[0.5,0.5,1]) #Revolute means you set angle and it will adopt that angle
@@ -36,7 +93,7 @@ def Robot():
 #             pyrosim.Send_Joint(name=f"{i-1}_{i}", parent=f"{i-1}", child=f"{i}", type="revolute", position=[0.5*i-0.25,0,0.1])
 #     pyrosim.End()
 
-n_links = 7
+n_links = 9
 link_length = 1.25
 link_width = 1
 link_height = 0.1
@@ -84,4 +141,6 @@ def Snake():
     
 Snake()
 # Robot()
+# QuadBot()
 #World(10,5,5)
+

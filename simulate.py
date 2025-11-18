@@ -20,10 +20,12 @@ planeID = p.loadURDF("plane.urdf")
 # p.setGravity(0,0,-9.8)
 
 snakeID = p.loadURDF("snake.urdf", basePosition=[0,0,0.3])
+robotID = p.loadURDF("robot.urdf", basePosition=[5,5,0.3])
 # p.changeDynamics(snakeID, -1, restitution=0, linearDamping=0.04, angularDamping=0.04)
 # p.changeDynamics(planeID, -1, restitution=0)
 
 pyrosim.Prepare_To_Simulate(snakeID)
+# pyrosim.Prepare_To_Simulate(robotID)
 
 # p.setPhysicsEngineParameter(numSolverIterations=100)
 # for _ in range(60):
@@ -70,6 +72,8 @@ for i in range(duration):
     c34[i] = np.cos(x * t[i]*2*np.pi + 7 * np.pi/6)
     c45[i] = np.cos(x * t[i]*2*np.pi + 9 * np.pi/6)
     c56[i] = np.cos(x * t[i]*2*np.pi + 11 * np.pi/6)
+    
+    # Snake movements
     pyrosim.Set_Motor_For_Joint(bodyIndex = snakeID, 
                                 jointName=b'0_1', 
                                 controlMode = p.POSITION_CONTROL,
@@ -99,6 +103,28 @@ for i in range(duration):
                                 jointName=b'5_6', 
                                 controlMode = p.POSITION_CONTROL,
                                 targetPosition= c56[i],
+                                maxForce = 500)
+    
+    # Robot movements
+    pyrosim.Set_Motor_For_Joint(bodyIndex = robotID, 
+                                jointName=b'0_1', 
+                                controlMode = p.POSITION_CONTROL,
+                                targetPosition= c01[i],
+                                maxForce = 500)
+    pyrosim.Set_Motor_For_Joint(bodyIndex = robotID, 
+                                jointName=b'1_2', 
+                                controlMode = p.POSITION_CONTROL,
+                                targetPosition= c12[i],
+                                maxForce = 500)
+    pyrosim.Set_Motor_For_Joint(bodyIndex = robotID, 
+                                jointName=b'2_3', 
+                                controlMode = p.POSITION_CONTROL,
+                                targetPosition= c23[i],
+                                maxForce = 500)
+    pyrosim.Set_Motor_For_Joint(bodyIndex = robotID, 
+                                jointName=b'3_4', 
+                                controlMode = p.POSITION_CONTROL,
+                                targetPosition= c34[i],
                                 maxForce = 500)
     legsensor[i] = pyrosim.Get_Touch_Sensor_Value_For_Link("0")
     for j in range(numlinks):

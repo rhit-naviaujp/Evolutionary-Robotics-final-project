@@ -346,7 +346,7 @@ class ParallelHillClimber():
         print(self.gen,": ",avgfit," ",bestfit)
         self.avgHistory[self.gen]=avgfit
         self.bestHistory[self.gen]=bestfit
-        return avgfit, bestfit, self.bestind
+        return avgfit, bestfit, self.bestind, self.bestHistory
     
     def run(self):
         # 2. Start the loop for the number of generations
